@@ -1,0 +1,4 @@
+# Match Servo's pinned toolchain at the rev in Cargo.toml. Building libservo
+# requires this exact channel (its crates assume the matching rustc).
+[toolchain]
+channel = "1.95.0"

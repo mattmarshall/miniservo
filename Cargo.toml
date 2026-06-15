@@ -1,0 +1,38 @@
+[package]
+name = "miniservo"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+description = "A minimal libservo embedder: a chrome-less window with one WebView, on an engine you own."
+repository = "https://github.com/mattmarshall/miniservo"
+publish = false
+
+[[bin]]
+name = "miniservo"
+path = "src/main.rs"
+
+[features]
+# The host's native rpc: transport seam — a ProtocolHandler that serves
+# fetch("rpc://Service/Method") from native Rust (the host half of a UI
+# framework's RPC transport: no CORS, no browser gRPC-Web). OFF by default;
+# miniservo is a generic embedder. Turn on for a meridian-style host. See README.
+rpc-bridge = ["dep:headers"]
+
+[dependencies]
+# libservo is NOT published to crates.io, so pin it by git rev. The dep versions
+# below MUST match Servo's workspace pins at this rev so Cargo unifies them with
+# libservo's own copies (a mismatch builds duplicate, incompatible versions).
+servo = { git = "https://github.com/servo/servo", rev = "d2ca0fda2a5e1d7c8a7a88c4a2ab34b6e70aabf0", default-features = false, features = [
+    "background_hang_monitor",
+    "bluetooth",
+    "testbinding",
+    "baked-in-resources", # self-contained binary (no external resource reader)
+    "js_jit",             # SpiderMonkey exposes WebAssembly only with the JIT
+] }
+winit = "0.30.13"
+euclid = "0.22"
+url = "2.5"
+# aws_lc_rs crypto provider is feature-unified on via servo's net stack.
+rustls = { version = "0.23", default-features = false }
+# only used by the rpc-bridge feature (typed Content-Type)
+headers = { version = "0.4", optional = true }

@@ -1,0 +1,8 @@
+# Servo's crates (script, mozjs, …) use nightly features on a stable compiler via
+# RUSTC_BOOTSTRAP. Consuming libservo as a git dependency does NOT inherit Servo's
+# own .cargo/config, so we replicate the parts the build needs here. Without this,
+# the build fails with "unstable feature on stable". Keep in sync with Servo's
+# .cargo/config.toml at the rev pinned in Cargo.toml.
+[env]
+RUSTC_BOOTSTRAP = "crown,script,script_bindings,style_tests,mozjs,mozjs_sys"
+MACOSX_DEPLOYMENT_TARGET = "13.0"
